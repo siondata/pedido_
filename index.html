@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Pedidos con Subtotal y Total</title>
+
+<!-- Firebase SDK -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+<!-- Configuración Firebase -->
+<script src="js/firebase-config.js"></script>
+
+<!-- Lógica -->
+<script src="js/inicio.js" defer></script>
+
+<link rel="stylesheet" href="css/estilos.css" />
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; }
+  #pedidoDiv, #logoutBtn { display: none; }
+  label, input, select, button { display: block; margin: 10px 0; max-width: 400px; width: 100%; }
+  #filtroCategorias button {
+    margin-right: 5px;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  #tablaProductos {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+  }
+  #tablaProductos th, #tablaProductos td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+  }
+  #tablaProductos input[type=number] {
+    width: 60px;
+  }
+  #totalPedido {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-top: 10px;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Sion - Pedidos </h1>
+
+<!-- Login -->
+<div id="loginDiv">
+  <h2>Iniciar Sesión</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Contraseña" required />
+    <button type="submit">Entrar</button>
+  </form>
+  <p id="loginMensaje" style="color:red;"></p>
+</div>
+
+<!-- Pedido -->
+<div id="pedidoDiv">
+  <button id="logoutBtn" style="margin-bottom:20px;">Cerrar Sesión</button>
+  <h2>Levantar Pedido</h2>
+  <form id="pedidoForm">
+    <label>Vendedor:</label>
+    <select id="vendedor" required></select>
+
+    <label>Cliente:</label>
+    <select id="cliente" required></select>
+
+    <label>Categoría Producto:</label>
+    <div id="filtroCategorias">
+      <button type="button" data-categoria="">Todos</button>
+      <button type="button" data-categoria="sobre">Sobre</button>
+      <button type="button" data-categoria="tiras">Tiras</button>
+      <button type="button" data-categoria="comercial">Comercial</button>
+      <button type="button" data-categoria="consumidor">Consumidor</button>
+    </div>
+
+    <label>Producto:</label>
+    <select id="producto" required></select>
+
+    <label>Cantidad:</label>
+    <input type="number" id="cantidad" min="1" value="1" required />
+
+    <button type="button" id="btnAgregarProducto">Agregar Producto</button>
+
+    <h3>Productos en el pedido</h3>
+    <table id="tablaProductos">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Subtotal (Gs.)</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button type="button" onclick="generarPdfPedido()" style="margin-top:10px; background:#4CAF50; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">
+  Generar PDF para imprimir
+</button>
+
+
+    <p>Total: <span id="totalPedido">0</span> Gs.</p>
+
+    <button type="submit" style="margin-top:20px;">Guardar Pedido</button>
+  </form>
+  <p id="mensaje" style="color:green;"></p>
+</div>
+
+</body>
+</html>
